@@ -24,7 +24,7 @@ mode_features = [
     'job', 'marital', 'education', 'housing', 'loan'
 ]
 
-# 'unknown' degeri bilgi tasidigi icin ayri bir kategori olarak korunacak sutun (Eksik orani %20.87)
+# 'unknown' degeri bilgi tasidigi icin ayri bir kategori olarak korunacak sutun (Temizlenmis veride oran %20.88; ham veride %20.87)
 unknown_features = ['default']
 
 # Diger kategorik sutunlar (Dogrudan One-Hot Encoding uygulanacaklar)

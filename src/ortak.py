@@ -1,6 +1,6 @@
 """Tum notebook'larin kullandigi ortak fonksiyonlar.
 
-Bu dosyayi sadece Kisi 3 degistirir. Degisiklik isteyen ona soyler.
+Bu dosyayi sadece Nuseybe elabdullah degistirir. Degisiklik isteyen ona soyler.
 Amac: Bes modelin de ayni veriyi, ayni bolmeyi ve ayni on islemeyi kullanmasi.
 """
 import json

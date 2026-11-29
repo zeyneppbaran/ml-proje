@@ -191,6 +191,7 @@ def test_veri_bolme_oranlari_sinif_dagilimi_ve_duration():
 
 def test_on_isleyici_fit_transform_ve_notebook_uyumlulugu():
     """On isleyicinin NaN/Inf birakmadigini ve model notebook'larinin 6'li bolme kullandigini dogrular."""
+    import ast
     import json
     import src.ortak
 
@@ -208,7 +209,40 @@ def test_on_isleyici_fit_transform_ve_notebook_uyumlulugu():
     assert int(np.isnan(X_te).sum()) == 0
     assert int(np.isinf(X_tr).sum()) == 0
 
-    # Tum model/SMOTE/SHAP notebook'larinda eski 4'lu veriyi_bol kullanimi kalmamis olmali
+    def _veriyi_bol_atama_sayilari(nb_obj):
+        """Notebook kod hucrelerindeki veriyi_bol() atamalarinin degisken sayilarini (isimden bagimsiz) cikarir."""
+        sayilar = []
+        for cell in nb_obj["cells"]:
+            if cell["cell_type"] != "code":
+                continue
+            satirlar = [
+                "" if s.lstrip().startswith(("!", "%")) else s
+                for s in "".join(cell["source"]).splitlines()
+            ]
+            kod = "\n".join(satirlar)
+            if "veriyi_bol" not in kod:
+                continue
+            agac = ast.parse(kod)
+            for node in ast.walk(agac):
+                if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Call):
+                    continue
+                func = node.value.func
+                cagri_adi = (
+                    func.id if isinstance(func, ast.Name)
+                    else func.attr if isinstance(func, ast.Attribute)
+                    else None
+                )
+                if cagri_adi != "veriyi_bol":
+                    continue
+                for hedef in node.targets:
+                    if isinstance(hedef, (ast.Tuple, ast.List)):
+                        sayilar.append(len(hedef.elts))
+                    else:
+                        sayilar.append(1)
+        return sayilar
+
+    # Tum model/SMOTE/SHAP notebook'larinda eski 4'lu veriyi_bol kullanimi kalmamis
+    # ve veriyi_bol() degisken isimlerinden bagimsiz olarak tam 6 degiskene acilmis olmali
     kontrol_edilecek = [
         "03_on_isleme.ipynb",
         "05_dengeleme_smote.ipynb",
@@ -226,12 +260,15 @@ def test_on_isleyici_fit_transform_ve_notebook_uyumlulugu():
         assert "X_train, X_test, y_train, y_test = veriyi_bol" not in tum_kod, (
             f"{ad} icinde eski 4'lu veriyi_bol kullanimi kalmis!"
         )
-        assert "X_train, X_val, X_test, y_train, y_val, y_test = veriyi_bol" in tum_kod, (
-            f"{ad} icinde yeni 6'li veriyi_bol kullanimi bulunamadi!"
+        atama_sayilari = _veriyi_bol_atama_sayilari(nb)
+        assert 4 not in atama_sayilari, (
+            f"{ad} icinde eski 4'lu veriyi_bol kullanimi kalmis! (Bulunan atamalar: {atama_sayilari})"
+        )
+        assert 6 in atama_sayilari and all(n == 6 for n in atama_sayilari), (
+            f"{ad} icinde tam 6 degiskenli veriyi_bol() atamasi bulunamadi! (Bulunan atamalar: {atama_sayilari})"
         )
 
     # 06_model_lojistik_regresyon.ipynb icinde X_test/y_test degiskenleri E1, E2, E4 hucrelerinde hic kullanilmamali (AST kontrolu)
-    import ast
     with open(PROJE_KOKU / "notebooks" / "06_model_lojistik_regresyon.ipynb", encoding="utf-8") as f:
         nb06 = json.load(f)
     for idx, cell in enumerate(nb06["cells"]):

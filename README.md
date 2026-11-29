@@ -10,7 +10,7 @@
 | 2 | Aybüke Gökçe Yavaş | B221210371 | Keşif analizi ve grafikler | XGBoost |
 | 3 |Nuseybe Elabdullah |G231210572 | Ön işleme ve ortak pipeline | Lojistik Regresyon |
 | 4 | Zeynep Baran | B231210029 | Açıklanabilir yapay zeka (SHAP) | Random Forest |
-| 5 | RANIA KAZZIHA | | Dengeleme (SMOTE) + karşılaştırma ve sonuç | KNN |
+| 5 | Rania Kazziha | G231210557| Dengeleme (SMOTE) + karşılaştırma ve sonuç | KNN |
 
 ## Klasörler
 

@@ -1,6 +1,6 @@
 # Makine Öğrenmesi Dersi Proje Ödevi
 
-**Proje adı:** (veri seti seçilince yazılacak)
+**Proje adı:** **Bank Marketing Veri Seti ile Vadeli Mevduat Abonelik Tahmini**
 
 ## Ekip
 

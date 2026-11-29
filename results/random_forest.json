@@ -1,0 +1,24 @@
+{
+  "model": "Random Forest",
+  "dengeleme": "SMOTE",
+  "ana_metrik": "f1",
+  "best_params": {
+    "classifier__n_estimators": 100,
+    "classifier__min_samples_split": 2,
+    "classifier__min_samples_leaf": 16,
+    "classifier__max_features": "sqrt",
+    "classifier__max_depth": 16
+  },
+  "cv_f1": 0.49463831355703103,
+  "train_f1": 0.5266509760487332,
+  "validation_f1": 0.5035054174633524,
+  "test_metrics": {
+    "accuracy": 0.8806864173547029,
+    "precision": 0.4756242568370987,
+    "recall": 0.5747126436781609,
+    "f1": 0.5204944697462589,
+    "roc_auc": 0.8175284734935944
+  },
+  "optimization_time_seconds": 787.6840091500003,
+  "prediction_time_seconds": 0.3907460860000356
+}
